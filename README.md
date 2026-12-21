@@ -1,50 +1,51 @@
 # Consumption Scanner
 
-Measure design system adoption in a React codebase. Consumption Scanner reads JSX and TSX locally, follows imports against a component list you define, and shows where the product uses your shared library, where matching native HTML controls remain, and where library components carry explicit styling overrides.
+Measure design system adoption in your React product. Consumption Scanner finds where your code uses the shared component library, where matching native HTML controls remain, and where component styles are overridden. Each finding points to the source so the product and design system teams can decide what to investigate.
 
-[See the interactive example and trailer](https://consumption-scanner-demo.southleft-llc.workers.dev/).
+[See the interactive example and trailer](https://consumption-scanner-demo.southleft-llc.workers.dev/) · [Try the scanner](#try-the-bundled-example) · [Give feedback](#give-feedback)
 
-**What you can do with a scan**
+**Guided beta · 0.3.0-rc.108 · MIT**
 
-- Plan a component migration by locating native candidates and grouping them by component or directory.
-- Find repeated style overrides and review whether the library needs a supported variant or better guidance.
-- Repeat a scan after a change to compare the same component mapping, eligibility and source locations.
-
-For example, the bundled shop fixture contains six matching JSX sites. Four use the listed library exports and two use native HTML alternatives, so mapped adoption is 4/6 (66.67%). Two of the four library sites are free of meaningful overrides. The report points you to each flagged source location for review. Confirm imports, component contracts and rendered behavior before changing a control.
-
-An optional token catalog adds a separate measurement of supported style values. The scanner counts each matching written JSX site once. A shared component may render in many places, and unlisted components fall outside the score. The scan runs locally, does not execute product code, and reports findings without blocking a build.
-
-**Guided beta source preview · 0.3.0-rc.108.** Use an approved local archive or checkout with Node.js 20.19+, npm and a POSIX shell. There is no npm release or public package download. Independent accuracy and organizational value checks remain open. The public source is intended for supervised evaluation. Keep source paths, snippets and report downloads private.
-
-## Start here
-
-- [Try the bundled example](#try-the-bundled-example) if you want to understand the output before scanning a product.
-- [Scan a product](#scan-a-product) when you have an authorized React checkout and a component mapping.
-- [Read the scope and interpret the score](#read-the-scope-before-the-score) before reporting adoption or planning changes.
-- Follow [PILOT.md](PILOT.md) from the beginning for a supervised evaluation.
+The scanner reads JSX and TSX locally. It requires a component mapping and supports an optional token catalog. The adoption count covers matching written JSX sites, and a shared component can appear on many screens. Check the actual product behavior before treating a finding as a migration or a library gap. Independent accuracy and organizational value checks remain open. There is no npm release.
 
 ## Try the bundled example
 
-Use Node.js 20.19 or newer, npm and a POSIX shell. Only the scanner needs dependencies. Use authorized source trees and trusted output directories. Installation can contact the npm registry. Scanning runs locally without executing product code, contacting a service or calling an AI model.
+You need Git, Node.js 20.19 or newer, npm and a POSIX shell. The candidate has been tested on macOS with Node 20 and 22; native Windows setup is unverified. Clone the scanner into a folder outside your product repository. The dependency installation can contact the npm registry.
 
 ### From a scanner checkout
 
-Run these commands in the scanner root. On a fresh checkout, `npm ci` installs the locked dependencies and builds via `prepare`. If the dependencies are already present, run `npm run build` instead. Rebuild after changing source. If `reports` already exists, choose a new directory name throughout the example.
+**1. Clone and build**
 
 ```sh
+git clone https://github.com/tpitre/consumption-scanner-beta.git &&
+CDPATH= cd -P ./consumption-scanner-beta &&
 npm ci
 ```
 
+`npm ci` installs the locked dependencies and builds the CLI. For an existing checkout with its dependencies installed, use `npm run build` after source changes.
+
+**2. Scan the sample shop**
+
+Run this from the scanner checkout. Use a new folder name throughout the example if `reports` already exists.
+
 ```sh
-node dist/cli.js inspect fixtures/shop --package @acme/ds &&
-node dist/cli.js inspect fixtures/shop -m fixtures/acme.json &&
+node dist/cli.js --version &&
 mkdir -m 700 reports &&
-npm run scan -- fixtures/shop -m fixtures/acme.json -o reports/example.json --review reports/example.html
+node dist/cli.js scan fixtures/shop -m fixtures/acme.json -o reports/example.json --review reports/example.html
 ```
 
-Open `reports/example.html` locally and compare the findings with [Checkout.tsx](fixtures/shop/src/cart/Checkout.tsx). The first inventory sees two direct package uses. With the manifest, the second resolves four system sites including indirect imports, plus two mapped native alternatives. The scan parses **4/4 files**. Adoption is **4/6 (66.67%)**, and **2/4 (50%)** are free of meaningful overrides. A site with both `style` and `className` counts once. A class-only note does not reduce the score.
+**3. Open the report**
 
-Check the suggested Button against [Cart.jsx](fixtures/shop/src/Cart.jsx). The system Button is imported as `Back`. Switching Cancel to the unrelated local `Button` raises adoption from 4/6 to 4/5 simply by removing a native candidate. Switching it to `Back` would give 5/6. Confirm both the binding and the behavior before treating a change as a migration.
+Open `reports/example.html` in your browser. The shop has **4 of 6 matching JSX sites (66.67%)** using the library; 2 of the 4 library sites (50%) are free of meaningful overrides. All four eligible files parse. The report gives you the file, line, source snippet and suggested action.
+
+Check a finding against [Checkout.tsx](fixtures/shop/src/cart/Checkout.tsx) or [Cart.jsx](fixtures/shop/src/Cart.jsx). For example, a local Button with the wrong binding can raise adoption from 4/6 to 4/5 and still fail to add a library use. Verify the import and the behavior before changing the control.
+
+To see the difference between a direct import inventory and a mapped inspection, try these read-only commands. Direct inspection sees two package uses; the manifest resolves four library sites and two native alternatives.
+
+```sh
+node dist/cli.js inspect fixtures/shop --package @acme/ds &&
+node dist/cli.js inspect fixtures/shop -m fixtures/acme.json
+```
 
 ### From a local archive
 
@@ -71,6 +72,19 @@ mkdir -m 700 practice &&
 "$tool" scan "$shop" -m "$kit/fixtures/acme.json" -o practice/example.json --review practice/example.html
 ```
 
+## Give feedback
+
+If you try the scanner, we'd like to know what happened. Even a setup problem or a finding you couldn't use helps.
+
+- [Report a scanner bug or incorrect finding](https://github.com/tpitre/consumption-scanner-beta/issues/new?template=01-scanner-bug.yml). Include your scanner version, Node version, expected behavior and a small **synthetic** example that reproduces the problem.
+- [Tell us about your beta experience](https://github.com/tpitre/consumption-scanner-beta/issues/new?template=02-beta-experience.yml). Tell us whether you got a report, what decision you were trying to make, what helped or slowed you down, and whether you would use it again.
+
+In a report, you can mark a finding as correct or incorrect, choose an action (such as **Raise a system gap**), and record a private note. Use **Private worksheet** to save your work locally. **Export feedback** downloads aggregate counts and survey answers. Both files stay on your machine until you choose to share them. A feedback issue can describe your experience in your own words; you do not need to attach either file.
+
+Keep product source, relative paths, proprietary mappings, reports, private worksheets, credentials and identifying customer or organization details out of public issues. If you need to demonstrate a bug, reproduce it with a minimal fictional component library and source file. The bundled shop is a starting point.
+
+For an authorized, supervised product evaluation, follow the [guided pilot](PILOT.md), including the source-first checks, timing record and outcome. Report your actual reviewer role and assistance accurately.
+
 ## Scan a product
 
 Start with a component you want to investigate. For example, the following manifest identifies the approved Button export from a fictional design system and declares native buttons as possible replacement candidates. Save your reviewed mapping as `product.json` outside the product checkout. Replace the example package and export with your own.
@@ -93,17 +107,17 @@ This mapping deliberately measures Button only. To measure more components, chec
 3. Use your own **separate** product manifest, or start from the [15-component MUI example](manifests/mui.json). Before adding a second library, set `package` on each starter component meant for just one library. Otherwise a same-name export in either library counts. Confirm exports, subpaths and native replacements with the owner. Repeat the mapped inspection, checking unused components and unlisted imports. **Same export names in other modules** lists uncounted direct named imports and namespace members. A matching name can indicate a second library, a local alias or an unrelated component. Check the example and import before changing policy. Increase `--limit` to see omitted groups. Freeze the manifest for comparisons.
 
    **Check each import path.** A component can earn credit through `import Save from "@team/ui/Button"` even if its named export at `@team/ui` is misspelled in the manifest. Check both routes against the library before following a suggestion. A default import can compile even if it points to the wrong component. Follow it to its definition and test the control. Use `subpaths` for default imports and `namedSubpaths` for named ones. Set `"includePackageRoot": false` if only subpaths should count.
-4. Use the reviewed `product.json` in your private runner folder. Replace the example product path and seed below. From a checkout, substitute `node dist/cli.js` for `./node_modules/.bin/dsconsume` and use the path to your private mapping in both commands. Stop on any error.
+4. Use the reviewed `product.json` in your scanner checkout or a private runner folder. The commands below assume the scanner checkout and a sibling product directory. Replace the product path and mapping path with your approved locations. For a local archive installation, substitute `./node_modules/.bin/dsconsume` for `node dist/cli.js`. Stop on any error.
 
 ```sh
-./node_modules/.bin/dsconsume inspect "../my-product" -m product.json --limit 100
+node dist/cli.js inspect "../my-product" -m product.json --limit 100
 ```
 
 Check the inventory against the files you chose. If the imports match your expectations, scan the same root with the same mapping. Add `--sites before/sites.json` to the scan if you need a private list of counted locations. Open `before/review.html` after a successful run.
 
 ```sh
 mkdir -m 700 before &&
-./node_modules/.bin/dsconsume scan "../my-product" -m product.json --depth 1 --seed first-review-01 \
+node dist/cli.js scan "../my-product" -m product.json --depth 1 --seed first-review-01 \
   -o before/usage.json --review before/review.html
 ```
 
@@ -466,8 +480,8 @@ Type checking covers source and tests. `npm test` builds the CLI and exercises i
 
 The guided beta candidate has passed automated fixture tests and repeatability checks on 11 pinned public React product scopes. The exploratory evaluation records and independent review materials are retained privately. Automated agreement cannot establish independent human accuracy or team value. The next evidence is an independently checked finding sample and a supervised product evaluation with source-first counts, a recorded decision and a checked outcome.
 
-## License and feedback
+## License
 
 Consumption Scanner is available under the [MIT License](LICENSE). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for attribution. Npm publication is held while the guided beta is evaluated.
 
-If you report a bug, use a small synthetic reproduction and describe the expected result. Keep product source, paths, complete reports, private worksheets and other identifiable information out of public issues.
+[Give feedback](#give-feedback) on the guided beta.

@@ -9,7 +9,13 @@ dsconsume-report*.json
 dsconsume-private-worksheet*.json
 dsconsume-feedback*.json
 
-# Local outputs from the README, pilot and validation commands.
+# Local inputs and outputs from the README, website guide, pilot and validation commands.
+/product.json
+/components.json
+/catalog.json
+/inputs/
+/results/
+/sites.json
 /reports/
 /practice/
 /token-practice/

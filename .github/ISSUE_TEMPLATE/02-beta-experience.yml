@@ -1,0 +1,78 @@
+name: Beta experience and feedback
+description: Tell us what you tried, what you learned and where the scanner could improve.
+title: "[Beta feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can submit feedback from the bundled example or an authorized product scan. Please describe your experience without revealing identifying organization or customer details, private code, paths, reports or worksheets. A failed or abandoned attempt is useful feedback too.
+  - type: input
+    id: environment
+    attributes:
+      label: Scanner version, Node version and operating system
+      description: If you could not install, describe the environment you tried. Leave any unknown details blank within your answer.
+      placeholder: "0.3.0-rc.108, Node 20.19.4, macOS"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: How are you using the scanner?
+      options:
+        - Design system maintainer
+        - Product engineer
+        - Designer
+        - Other or prefer not to say
+    validations:
+      required: true
+  - type: dropdown
+    id: attempt
+    attributes:
+      label: How far did you get?
+      options:
+        - Could not install or build
+        - Installed, but could not get a report
+        - Scanned the bundled example
+        - Scanned an authorized product
+        - Repeated a scan after a change
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: What were you trying to find out?
+      description: For example, whether to migrate a Button or investigate a repeated override. If you were exploring, say that.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What helped, and what slowed you down?
+      description: Include any unclear mapping, coverage, installation or review steps. If you timed your attempt, include elapsed time, and label estimates or assistance.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Did the scan change what you would do next?
+      description: Describe a confirmed outcome, a proposed decision, an outstanding question or an example-only exercise. If a change was made, say how you checked the product behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: reuse
+    attributes:
+      label: Would you use this again for a later change?
+      options:
+        - Yes
+        - Maybe
+        - No
+        - Too early to tell
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public information
+      options:
+        - label: I have checked that this issue contains only shareable information and no private product data.
+          required: true
