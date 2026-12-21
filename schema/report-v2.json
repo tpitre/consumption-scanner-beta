@@ -1,0 +1,782 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "scoringVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "scannerVersion": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "sha256",
+        "packages"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "dsInstances": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "rawEquivalents": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "meaningfulOverrides": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "lowOnlyOverrides": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "adoption": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "overrideRate": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "dsInstances",
+        "rawEquivalents",
+        "meaningfulOverrides",
+        "lowOnlyOverrides",
+        "adoption",
+        "overrideRate"
+      ],
+      "additionalProperties": false
+    },
+    "directoryDepth": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "directories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "dsInstances": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "rawEquivalents": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "meaningfulOverrides": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "lowOnlyOverrides": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "adoption": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "overrideRate": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "required": [
+          "directory",
+          "dsInstances",
+          "rawEquivalents",
+          "meaningfulOverrides",
+          "lowOnlyOverrides",
+          "adoption",
+          "overrideRate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "dsInstances": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "rawEquivalents": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "meaningfulOverrides": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "lowOnlyOverrides": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "adoption": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "overrideRate": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "required": [
+          "component",
+          "dsInstances",
+          "rawEquivalents",
+          "meaningfulOverrides",
+          "lowOnlyOverrides",
+          "adoption",
+          "overrideRate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "line": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "column": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "tag": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "component": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "snippet": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "suggestion": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "kind": {
+                "type": "string",
+                "const": "raw"
+              }
+            },
+            "required": [
+              "file",
+              "line",
+              "column",
+              "tag",
+              "component",
+              "snippet",
+              "suggestion",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "line": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "column": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "tag": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "component": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "snippet": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "suggestion": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "kind": {
+                "type": "string",
+                "const": "override"
+              },
+              "severity": {
+                "$ref": "#/$defs/__schema10"
+              },
+              "overrides": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema11"
+                }
+              }
+            },
+            "required": [
+              "file",
+              "line",
+              "column",
+              "tag",
+              "component",
+              "snippet",
+              "suggestion",
+              "kind",
+              "severity",
+              "overrides"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "entries": {
+                  "$ref": "#/$defs/__schema1"
+                }
+              },
+              "required": [
+                "sha256",
+                "entries"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stylesheets": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "tokenized": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "hardcoded": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "exact": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "near": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "unmatched": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "ghosts": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "primitives": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "unverified": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "tokenUsage": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "tokenized",
+            "hardcoded",
+            "exact",
+            "near",
+            "unmatched",
+            "ghosts",
+            "primitives",
+            "unverified",
+            "tokenUsage"
+          ],
+          "additionalProperties": false
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "tokenized": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "hardcoded": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "exact": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "near": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "unmatched": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "ghosts": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "primitives": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "unverified": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "tokenUsage": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "category",
+              "tokenized",
+              "hardcoded",
+              "exact",
+              "near",
+              "unmatched",
+              "ghosts",
+              "primitives",
+              "unverified",
+              "tokenUsage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "directories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "directory": {
+                "type": "string"
+              },
+              "tokenized": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "hardcoded": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "exact": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "near": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "unmatched": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "ghosts": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "primitives": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "unverified": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "tokenUsage": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "directory",
+              "tokenized",
+              "hardcoded",
+              "exact",
+              "near",
+              "unmatched",
+              "ghosts",
+              "primitives",
+              "unverified",
+              "tokenUsage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "line": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "column": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "snippet": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "property": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "value": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "category": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "context": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "near",
+                  "unmatched",
+                  "ghost",
+                  "primitive"
+                ]
+              },
+              "token": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tokenValue": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "deltaE": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "suggestion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "line",
+              "column",
+              "snippet",
+              "property",
+              "value",
+              "category",
+              "context",
+              "kind",
+              "token",
+              "tokenValue",
+              "alternatives",
+              "deltaE",
+              "suggestion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "line": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "column": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "snippet": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "property": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "value": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "category": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "context": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "token": {
+                "type": "string"
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "file",
+              "line",
+              "column",
+              "snippet",
+              "property",
+              "value",
+              "category",
+              "context",
+              "token",
+              "verified"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "catalog",
+        "stylesheets",
+        "totals",
+        "categories",
+        "directories",
+        "findings",
+        "references"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "scoringVersion",
+    "scannerVersion",
+    "manifest",
+    "coverage",
+    "totals",
+    "directoryDepth",
+    "directories",
+    "components",
+    "findings",
+    "tokens"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "eligibleFiles": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "parsedFiles": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "parseRate": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "line": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "column": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "line",
+              "column",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "eligibleFiles",
+        "parsedFiles",
+        "parseRate",
+        "failures"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema2": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reason": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "value",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "null"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema3": {
+      "type": "string"
+    },
+    "__schema4": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema5": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema6": {
+      "type": "string"
+    },
+    "__schema7": {
+      "type": "string"
+    },
+    "__schema8": {
+      "type": "string"
+    },
+    "__schema9": {
+      "type": "string"
+    },
+    "__schema10": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "prop": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/__schema10"
+        }
+      },
+      "required": [
+        "prop",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "type": "string",
+      "enum": [
+        "color",
+        "spacing",
+        "size",
+        "typography",
+        "radius",
+        "shadow",
+        "duration",
+        "zIndex"
+      ]
+    },
+    "__schema13": {
+      "type": "string"
+    },
+    "__schema14": {
+      "type": "string"
+    },
+    "__schema15": {
+      "type": "string"
+    },
+    "__schema16": {
+      "type": "string",
+      "enum": [
+        "css",
+        "scss",
+        "styled",
+        "sx",
+        "style",
+        "cssProp",
+        "makeStyles",
+        "className"
+      ]
+    }
+  }
+}

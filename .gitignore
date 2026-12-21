@@ -1,0 +1,34 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.DS_Store
+
+# Scanner reports and browser downloads, including numbered copies.
+dsconsume-report*.json
+dsconsume-private-worksheet*.json
+dsconsume-feedback*.json
+
+# Local outputs from the README, pilot and validation commands.
+/reports/
+/practice/
+/token-practice/
+/scanner-trial/
+/before/
+/after/
+/usage.json
+/report.json
+/review.html
+/example.json
+/example.html
+/example-tokens.json
+/example-tokens.html
+/traccar-tokens.json
+/excalidraw-tokens.json
+/sample.json
+
+# Rebuilt evaluation archives and their extracted kits.
+gutenberg-review-rc*.zip
+scanner-pilot-rc*.zip
+Gutenberg review/
+Scanner pilot/

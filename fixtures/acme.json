@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "packages": ["@acme/ds"],
+  "overrideProps": ["sx", "style", "css", "className"],
+  "components": [
+    { "name": "Button", "export": "Button", "replaces": ["button"] },
+    { "name": "Checkbox", "export": "Checkbox", "replaces": ["input[type=checkbox]"] }
+  ]
+}

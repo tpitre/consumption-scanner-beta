@@ -1,0 +1,709 @@
+{
+  "named": {
+    "expected": [
+      2,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button as B} from '@acme/ds';export const View=()=> <><B/><B/><button/></>;",
+    "files": {}
+  },
+  "lowercase-namespace": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import * as kit from '@acme/ds';export const View=()=> <><kit.Button/></>;",
+    "files": {}
+  },
+  "dotted-barrel": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import * as Facade from './facade';export const View=()=> <><Facade.ui.Button/></>;",
+    "files": {
+      "facade.ts": "export * as ui from '@acme/ds';"
+    }
+  },
+  "default-subpath": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import Native from '@acme/ds/Button';export const View=()=> <><Native/></>;",
+    "files": {}
+  },
+  "default-barrel": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import Native from './facade';export const View=()=> <><Native/></>;",
+    "files": {
+      "facade.ts": "export {default} from '@acme/ds/Button';"
+    }
+  },
+  "parenthesized-default": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import Native from './facade';export const View=()=> <><Native/></>;",
+    "files": {
+      "facade.ts": "import {Button} from '@acme/ds'; export default (Button);"
+    }
+  },
+  "asserted-default": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import Native from './facade';export const View=()=> <><Native/></>;",
+    "files": {
+      "facade.ts": "import {Button} from '@acme/ds'; export default Button as typeof Button;"
+    }
+  },
+  "common-jsx-barrel": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from './facade.js';export const View=()=> <><Button/></>;",
+    "files": {
+      "facade.tsx": "export {Button} from '@acme/ds';"
+    }
+  },
+  "same-value-alias": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "const alias",
+    "body": "import {Button} from '@acme/ds'; const Buy=Button;export const View=()=> <><Buy/></>;",
+    "files": {}
+  },
+  "destructure-member": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "destructuring",
+    "body": "import * as UI from '@acme/ds'; const {Button: Buy} = UI;export const View=()=> <><Buy/></>;",
+    "files": {}
+  },
+  "simple-member": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "const alias",
+    "body": "import * as UI from '@acme/ds'; const Buy=UI.Button;export const View=()=> <><Buy/></>;",
+    "files": {}
+  },
+  "object-member": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "object alias",
+    "body": "import {Button} from '@acme/ds'; const Controls={Button};export const View=()=> <><Controls.Button/></>;",
+    "files": {}
+  },
+  "static-local-reexport": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "const alias",
+    "body": "import {Buy} from './facade';export const View=()=> <><Buy/></>;",
+    "files": {
+      "facade.ts": "import {Button} from '@acme/ds'; export const Buy=Button;"
+    }
+  },
+  "parenthesized-default-member": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import Native from './facade';export const View=()=> <><Native/></>;",
+    "files": {
+      "facade.ts": "import * as UI from '@acme/ds'; export default (UI.Button);"
+    }
+  },
+  "aliased-export": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Buy} from './facade';export const View=()=> <><Buy/></>;",
+    "files": {
+      "facade.ts": "import {Button} from '@acme/ds'; export {Button as Buy};"
+    }
+  },
+  "namespace-default": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import DS from './facade';export const View=()=> <><DS.Button/></>;",
+    "files": {
+      "facade.ts": "import * as UI from '@acme/ds'; export default UI;"
+    }
+  },
+  "type-namespace": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "duplicate type name legal for separate value/type",
+    "body": "import {Button} from '@acme/ds'; type Button = { name:string };export const View=()=> <><Button/></>;",
+    "files": {}
+  },
+  "interface-namespace": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "duplicate type name legal for separate value/type",
+    "body": "import {Button} from '@acme/ds'; interface Button { name:string };export const View=()=> <><Button/></>;",
+    "files": {}
+  },
+  "local-fn-shadow": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; function Local({Button}:any){return <Button/>}export const View=()=> <><Button/></>;",
+    "files": {}
+  },
+  "nested-shadow": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; const locals = xs.map(Button=><Button/>);export const View=()=> <><Button/></>;",
+    "files": {}
+  },
+  "namespace-shadow": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import * as UI from '@acme/ds'; function Local(UI:any){return <UI.Button/>}export const View=()=> <><UI.Button/></>;",
+    "files": {}
+  },
+  "shadowed-barrel": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from './facade';export const View=()=> <><Button/></>;",
+    "files": {
+      "facade.ts": "export const Button=()=>null; export * from '@acme/ds';"
+    }
+  },
+  "ambiguous-barrel": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from './facade';export const View=()=> <><Button/></>;",
+    "files": {
+      "facade.ts": "export * from './lib'; export * from '@acme/ds';",
+      "lib.ts": "export const Button=()=>null;"
+    }
+  },
+  "type-only-barrel": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from './facade';export const View=()=> <><Button/></>;",
+    "files": {
+      "facade.ts": "export * from './lib'; export * from '@acme/ds';",
+      "lib.ts": "export type Button = {value:string};"
+    }
+  },
+  "circular-barrel": {
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from './facade';import {Button as B} from './cycle';export const View=()=> <><Button/><B/></>;",
+    "files": {
+      "facade.ts": "export * from './lib';",
+      "lib.ts": "export * from './cycle';export * from '@acme/ds';",
+      "cycle.ts": "export * from './facade';"
+    }
+  },
+  "paths-direct": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@/ui';export const View=()=> <><Button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "compilerOptions": {
+          "baseUrl": ".",
+          "paths": {
+            "@/*": [
+              "src/*"
+            ]
+          }
+        }
+      },
+      "src/ui.ts": "export {Button} from '@acme/ds';"
+    }
+  },
+  "paths-extends": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@/ui';export const View=()=> <><Button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "extends": "./tsconfig.app.json"
+      },
+      "tsconfig.app.json": {
+        "compilerOptions": {
+          "baseUrl": ".",
+          "paths": {
+            "@/*": [
+              "src/*"
+            ]
+          }
+        }
+      },
+      "src/ui.ts": "export {Button} from '@acme/ds';"
+    }
+  },
+  "paths-vite": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@/ui';export const View=()=> <><Button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "files": [],
+        "references": [
+          {
+            "path": "./tsconfig.app.json"
+          }
+        ]
+      },
+      "tsconfig.app.json": {
+        "compilerOptions": {
+          "baseUrl": ".",
+          "paths": {
+            "@/*": [
+              "src/*"
+            ]
+          }
+        },
+        "include": [
+          "App.tsx",
+          "src"
+        ]
+      },
+      "src/ui.ts": "export {Button} from '@acme/ds';"
+    }
+  },
+  "shadow-vite": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "files": [],
+        "references": [
+          {
+            "path": "./tsconfig.app.json"
+          }
+        ]
+      },
+      "tsconfig.app.json": {
+        "compilerOptions": {
+          "paths": {
+            "@acme/ds": [
+              "./mock.ts"
+            ]
+          }
+        },
+        "include": [
+          "App.tsx",
+          "mock.ts"
+        ]
+      },
+      "mock.ts": "export const Button=()=>null;"
+    }
+  },
+  "shadow-tsconfig": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "compilerOptions": {
+          "paths": {
+            "@acme/ds": [
+              "./mock.ts"
+            ]
+          }
+        }
+      },
+      "mock.ts": "export const Button=()=>null;"
+    }
+  },
+  "named-from-imports": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '#controls';export const View=()=> <><Button/></>;",
+    "files": {
+      "package.json": {
+        "name": "app",
+        "imports": {
+          "#controls": "./src/ui.ts"
+        }
+      },
+      "src/ui.ts": "export {Button} from '@acme/ds';"
+    }
+  },
+  "dynamic-discriminator": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <><input type={type}/><input type=\"checkbox\" role={role}/><a role={role}/></>;",
+    "files": {}
+  },
+  "spread-before": {
+    "expected": [
+      0,
+      2,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <><input {...p} type=\"text\"/><input {...p} type=\"checkbox\" role=\"switch\"/></>;",
+    "files": {}
+  },
+  "spread-after": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <><input type=\"text\" {...props}/><a role=\"button\" {...props}/></>;",
+    "files": {}
+  },
+  "spread-unknown-role": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <><input {...props} type=\"checkbox\"/></>;",
+    "files": {}
+  },
+  "spread-only-unrelated": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "spread contents documented unsupported",
+    "body": "export const View=()=> <><input type=\"text\" {...{name:\"q\"}}/></>;",
+    "files": {}
+  },
+  "upper-case-html": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "case exact",
+    "body": "export const View=()=> <><a role=\"BUTTON\"/></>;",
+    "files": {}
+  },
+  "raw-jsx-js": {
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <></>;",
+    "files": {
+      "drawer.js": "import {Button} from '@acme/ds'; const drawer=<><Button/><button/></>;"
+    }
+  },
+  "as-elements": {
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "export const View=()=> <><a role={\"link\" as const}/><a role={possiblyUndefined}/></>;",
+    "files": {}
+  },
+  "style-empty-const": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; const reset={};export const View=()=> <><Button style={reset}/></>;",
+    "files": {}
+  },
+  "style-empty-cast": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button style={{} as const}/></>;",
+    "files": {}
+  },
+  "style-multiple": {
+    "expected": [
+      1,
+      0,
+      1
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button sx={{p:2}} className=\"foo\" style={x}/></>;",
+    "files": {}
+  },
+  "override-spread": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "documented spread limitation",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button {...{sx:{p:2}}}/></>;",
+    "files": {}
+  },
+  "override-empty-template": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button className={false} css={null} sx={undefined}/></>;",
+    "files": {}
+  },
+  "shadow-vite-real": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button/><button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "files": [],
+        "references": [
+          {
+            "path": "./tsconfig.app.json"
+          }
+        ]
+      },
+      "tsconfig.app.json": {
+        "compilerOptions": {
+          "paths": {
+            "@acme/ds": [
+              "./shim.ts"
+            ]
+          }
+        },
+        "include": [
+          "App.tsx",
+          "shim.ts"
+        ]
+      },
+      "shim.ts": "export const Button=()=>null;"
+    }
+  },
+  "shadow-tsconfig-real": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; export const View=()=> <><Button/><button/></>;",
+    "files": {
+      "tsconfig.json": {
+        "compilerOptions": {
+          "paths": {
+            "@acme/ds": [
+              "./shim.ts"
+            ]
+          }
+        }
+      },
+      "shim.ts": "export const Button=()=>null;"
+    }
+  },
+  "type-only-shadow-local": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import type {Button} from '@acme/ds';const Button=()=>null;export const View=()=> <><Button/><button/></>;",
+    "files": {}
+  },
+  "jsx-tag-class-component": {
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; class Local {Button=()=>null;render(){return <this.Button/>}}export const View=()=> <><Button/><button/></>;",
+    "files": {}
+  },
+  "style-empty-local-member": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; const styles = {none:{}};export const View=()=> <><Button sx={styles.none}/></>;",
+    "files": {}
+  },
+  "alias-through-export-assignment": {
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "remark": "",
+    "body": "import {Icon} from './facade';export const View=()=> <><Icon/></>;",
+    "files": {
+      "facade.ts": "import {Button} from '@acme/ds'; export {Button as Icon};"
+    }
+  },
+  "static-type-union": {
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "remark": "const alias",
+    "body": "import {Button} from '@acme/ds'; const Buy = Button as typeof Button;export const View=()=> <><Buy/><button/></>;",
+    "files": {}
+  },
+  "react-wrapped": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@acme/ds'; const CTA = memo(Button);export const View=()=> <><CTA/><button/></>;",
+    "files": {}
+  },
+  "workspace-style-reexport": {
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "remark": "",
+    "body": "import {Button} from '@shop/widgets';export const View=()=> <><Button/><button/></>;",
+    "files": {
+      "package.json": {
+        "name": "shop",
+        "dependencies": {
+          "@shop/widgets": "workspace:*"
+        }
+      },
+      "widgets/package.json": {
+        "name": "@shop/widgets",
+        "exports": {
+          ".": {
+            "import": "./src/index.ts"
+          }
+        }
+      },
+      "widgets/src/index.ts": "export {Button} from '@acme/ds';"
+    }
+  }
+}

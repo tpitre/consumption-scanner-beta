@@ -1,0 +1,50 @@
+{
+  "name": "consumption-scanner",
+  "version": "0.3.0-rc.108",
+  "description": "Measure design system adoption and styling overrides in React source.",
+  "repository": "github:tpitre/consumption-scanner-beta",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "dsconsume": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "review",
+    "fixtures",
+    "PILOT.md",
+    "validation/PILOT-RECORD.md",
+    "validation/PILOT-TIMING.md",
+    "manifests",
+    "schema",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && vitest run",
+    "beta:check": "npm run build && node scripts/beta-check.mjs --scope",
+    "check": "tsc --noEmit -p tsconfig.check.json",
+    "scan": "node dist/cli.js scan",
+    "schema": "npm run build && node scripts/schema.mjs",
+    "format:check": "prettier --check src review tests scripts fixtures manifests"
+  },
+  "dependencies": {
+    "color": "5.0.3",
+    "ignore": "7.0.18",
+    "postcss": "8.5.35",
+    "postcss-scss": "4.0.9",
+    "postcss-value-parser": "4.2.0",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "prettier": "^3.10.3",
+    "vitest": "^4.1.12"
+  }
+}

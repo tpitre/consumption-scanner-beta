@@ -1,0 +1,46 @@
+{
+  "version": "1",
+  "packages": [
+    "@acme/ds"
+  ],
+  "overrideProps": [
+    "style",
+    "sx",
+    "css",
+    "className"
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "export": "Button",
+      "replaces": [
+        "button",
+        "a[role=button]"
+      ],
+      "subpaths": [
+        "@acme/ds/Button"
+      ]
+    },
+    {
+      "name": "Input",
+      "export": "Input",
+      "replaces": [
+        "input"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "export": "Checkbox",
+      "replaces": [
+        "input[type=checkbox]"
+      ]
+    },
+    {
+      "name": "Switch",
+      "export": "Switch",
+      "replaces": [
+        "input[type=checkbox][role=switch]"
+      ]
+    }
+  ]
+}

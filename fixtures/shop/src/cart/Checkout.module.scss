@@ -1,0 +1,12 @@
+.checkout {
+  display: flex;
+  gap: var(--ds-gap);
+  margin: 0 8px;
+  color: var(--ds-action);
+  background-color: #fdfdfd;
+
+  &:focus-within {
+    border: 1px solid var(--ds-missing);
+    border-radius: 7px;
+  }
+}

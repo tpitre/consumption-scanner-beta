@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "packages": ["@mui/material"],
+  "overrideProps": ["sx", "style", "css", "className"],
+  "components": [
+    {
+      "name": "Button",
+      "export": "Button",
+      "subpaths": ["@mui/material/Button"],
+      "replaces": ["button"]
+    },
+    {
+      "name": "IconButton",
+      "export": "IconButton",
+      "subpaths": ["@mui/material/IconButton"],
+      "replaces": []
+    },
+    {
+      "name": "TextField",
+      "export": "TextField",
+      "subpaths": ["@mui/material/TextField"],
+      "replaces": ["input[type=text]"]
+    },
+    {
+      "name": "Checkbox",
+      "export": "Checkbox",
+      "subpaths": ["@mui/material/Checkbox"],
+      "replaces": ["input[type=checkbox]"]
+    },
+    {
+      "name": "Select",
+      "export": "Select",
+      "subpaths": ["@mui/material/Select"],
+      "replaces": ["select"]
+    },
+    {
+      "name": "Typography",
+      "export": "Typography",
+      "subpaths": ["@mui/material/Typography"],
+      "replaces": []
+    },
+    {
+      "name": "MenuItem",
+      "export": "MenuItem",
+      "subpaths": ["@mui/material/MenuItem"],
+      "replaces": ["option"]
+    },
+    {
+      "name": "TableCell",
+      "export": "TableCell",
+      "subpaths": ["@mui/material/TableCell"],
+      "replaces": ["td", "th"]
+    },
+    {
+      "name": "TableRow",
+      "export": "TableRow",
+      "subpaths": ["@mui/material/TableRow"],
+      "replaces": ["tr"]
+    },
+    {
+      "name": "Table",
+      "export": "Table",
+      "subpaths": ["@mui/material/Table"],
+      "replaces": ["table"]
+    },
+    {
+      "name": "Dialog",
+      "export": "Dialog",
+      "subpaths": ["@mui/material/Dialog"],
+      "replaces": ["dialog"]
+    },
+    {
+      "name": "Link",
+      "export": "Link",
+      "subpaths": ["@mui/material/Link"],
+      "replaces": ["a"]
+    },
+    {
+      "name": "List",
+      "export": "List",
+      "subpaths": ["@mui/material/List"],
+      "replaces": ["ul"]
+    },
+    {
+      "name": "ListItem",
+      "export": "ListItem",
+      "subpaths": ["@mui/material/ListItem"],
+      "replaces": ["li"]
+    },
+    {
+      "name": "Divider",
+      "export": "Divider",
+      "subpaths": ["@mui/material/Divider"],
+      "replaces": ["hr"]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true">
+        <rect width="29" height="29" rx="7" fill="#075e50" />
+        <path d="M7 8v13m5-13v13m5-13v8m5-8v5" stroke="#b9f2d9" stroke-width="2.5" />
+        <circle cx="21" cy="20" r="2.5" fill="white" />
+      </svg>
+      Consumption scanner
+    </div>
+    <span class="local">Local review</span>
+    <button id="export" class="primary">Export feedback <span aria-hidden="true">↓</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="title">
+    <div class="headline">
+      <h1 id="title">Design system usage</h1>
+      <span id="packages"></span>
+    </div>
+    <div id="metrics"></div>
+    <details id="counts" hidden>
+      <summary>Component counts <span id="countSummary"></span></summary>
+      <div>
+        <p id="countGuide">
+          Each row counts JSX sites for one manifest label. A label can combine import paths. For a
+          migration, compare the full <code>inspect --package</code> lists and check the imports in
+          source.
+        </p>
+        <table aria-label="JSX sites by manifest label" aria-describedby="countGuide">
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">System</th>
+              <th scope="col">Native</th>
+            </tr>
+          </thead>
+          <tbody id="countRows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details id="scope">
+      <summary><span id="scopeLine"></span> <strong>Check scope</strong></summary>
+      <div id="notes"></div>
+    </details>
+  </section>
+  <section aria-labelledby="findings">
+    <div class="headline">
+      <h2 id="findings">Review findings</h2>
+      <span id="progress" role="status"></span>
+    </div>
+    <details id="worksheet">
+      <summary>Private worksheet <span>Save or resume this review</span></summary>
+      <div>
+        <p>
+          Save before closing or reloading. This private JSON contains file paths, sample positions,
+          answers, notes and survey choices. Keep it with the original review. Nothing is sent.
+        </p>
+        <p>
+          Set your reviewer type in <b>Export feedback</b>. That separate download contains totals
+          and survey choices only.
+        </p>
+        <button id="saveWorksheet">Save private worksheet</button>
+        <button id="restoreWorksheet">Restore worksheet</button>
+        <input
+          id="worksheetFile"
+          type="file"
+          accept=".json,application/json"
+          hidden
+          aria-label="Choose a saved private worksheet"
+        />
+        <p id="worksheetStatus" role="status">
+          To resume, open a fresh copy of this review and restore your own file.
+        </p>
+      </div>
+    </details>
+    <div id="repeated" hidden>
+      <strong>Repeated styles</strong>
+      <div id="patterns"></div>
+    </div>
+    <div class="workspace">
+      <div id="sidebar">
+        <label for="queue" class="eyebrow">Review list</label>
+        <select id="queue"></select>
+        <div id="guide"></div>
+        <select id="page" aria-label="Jump to range of findings" hidden></select>
+        <div id="skipArea">
+          <button id="skipList" hidden>Skip to current finding</button>
+        </div>
+        <div id="list" role="group" aria-label="Jump to finding"></div>
+      </div>
+      <div id="inspector">
+        <div class="row">
+          <strong id="number" tabindex="-1"></strong>
+          <div class="nav">
+            <button id="prev" aria-label="Previous finding">←</button>
+            <button id="next" aria-label="Next finding">→</button>
+          </div>
+        </div>
+        <div id="detail">
+          <div aria-live="polite">
+            <h3 id="topic"></h3>
+            <div id="location"></div>
+            <pre><code id="source"></code></pre>
+            <p id="declaration" hidden></p>
+            <p id="hint"></p>
+          </div>
+          <fieldset id="correct">
+            <legend>Does the source confirm this finding?</legend>
+            <label><input type="radio" name="correct" value="yes" />Correct</label>
+            <label><input type="radio" name="correct" value="no" />Incorrect</label>
+            <label><input type="radio" name="correct" value="unsure" />Unsure</label>
+          </fieldset>
+          <fieldset id="action">
+            <legend>What would you do?</legend>
+            <label><input type="radio" name="action" value="change" />Change app</label>
+            <label><input type="radio" name="action" value="gap" />Raise a system gap</label>
+            <label><input type="radio" name="action" value="keep" />Keep as is</label>
+            <label><input type="radio" name="action" value="investigate" />Investigate</label>
+            <label><input type="radio" name="action" value="noise" />No value</label>
+          </fieldset>
+          <label for="privateNote"
+            >Private note <span>Optional · saved only in the private worksheet</span></label
+          >
+          <textarea
+            id="privateNote"
+            rows="2"
+            maxlength="1000"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Source check, exception or risk"
+          ></textarea>
+          <div class="row actions">
+            <button id="clear">Clear answers</button>
+            <button id="advance" class="primary">Next unreviewed →</button>
+          </div>
+        </div>
+        <p id="empty" hidden>
+          No findings in this list. Check the scan scope and confirm the manifest covers your
+          product.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Save your private worksheet before leaving. Closing or reloading clears this tab.</span>
+  <span id="version"></span>
+</footer>
+<dialog aria-labelledby="exportTitle">
+  <form method="dialog">
+    <div class="row">
+      <h2 id="exportTitle">Feedback summary</h2>
+      <button aria-label="Close" class="close">×</button>
+    </div>
+    <p>
+      This download contains only totals and survey choices. Use the separate Private worksheet to
+      save or restore individual answers and notes. Nothing is sent.
+    </p>
+    <div id="sampleReview" role="status"></div>
+    <label for="reviewer">Who checked the findings?</label>
+    <p id="reviewerHint">
+      Author, AI-assisted and automated reviews cannot become independent. Closing this dialog or
+      saving locks that choice. Start a separate review for another reviewer.
+    </p>
+    <select id="reviewer" aria-describedby="reviewerHint">
+      <option value="unknown">Unanswered</option>
+      <option value="independentHuman">Independent human reviewer</option>
+      <option value="author">Scanner author</option>
+      <option value="assistedHuman">Person reviewing with AI assistance</option>
+      <option value="automated">Automated or agent rehearsal</option>
+    </select>
+    <label for="effort">Time to first scan, including manifest setup</label>
+    <select id="effort">
+      <option value="unknown">Unanswered</option>
+      <option value="under5">Under 5 minutes</option>
+      <option value="5to15">5–15 minutes</option>
+      <option value="16to30">16–30 minutes</option>
+      <option value="over30">Over 30 minutes</option>
+    </select>
+    <label for="support">Did you need help?</label>
+    <select id="support">
+      <option value="unknown">Unanswered</option>
+      <option value="independent">No, I used the instructions</option>
+      <option value="assisted">Yes, I needed assistance</option>
+      <option value="example">I opened a prepared example</option>
+    </select>
+    <label for="outcome">Did this review change a real decision?</label>
+    <select id="outcome">
+      <option value="unknown">Unanswered</option>
+      <option value="product">Yes, a product change</option>
+      <option value="system">Yes, a design system change</option>
+      <option value="exception">Yes, a documented exception</option>
+      <option value="pending">Still investigating</option>
+      <option value="none">No</option>
+    </select>
+    <details>
+      <summary>Preview downloaded data</summary>
+      <pre id="preview" tabindex="0"></pre>
+    </details>
+    <button id="download" class="primary" type="button">Download JSON ↓</button>
+  </form>
+</dialog>

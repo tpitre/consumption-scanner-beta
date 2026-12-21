@@ -1,0 +1,9 @@
+{
+  "color": {
+    "green": { "$type": "color", "$value": "#008851" },
+    "action": { "$value": "{color.green}" }
+  },
+  "--ds-action": { "$value": "{color.action}" },
+  "--ds-gap": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+  "--ds-surface": { "$value": "#ffffff" }
+}
