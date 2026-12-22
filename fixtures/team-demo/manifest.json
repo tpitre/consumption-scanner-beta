@@ -1,0 +1,9 @@
+{
+  "version": "team-rollout-1",
+  "packages": ["@walkthrough/design-system"],
+  "overrideProps": ["style", "className", "sx", "css"],
+  "components": [
+    { "name": "Button", "export": "Button", "replaces": ["button"] },
+    { "name": "Checkbox", "export": "Checkbox", "replaces": ["input[type=checkbox]"] }
+  ]
+}

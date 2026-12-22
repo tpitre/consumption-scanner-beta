@@ -134,7 +134,16 @@ if (tokens?.totals.tokenUsage.value === 0)
   summary.push(
     'No detected reference matched this catalog. Check catalog coverage and utility mappings before interpreting 0%.',
   );
-byId('scopeLine').textContent = summary.join(' ');
+const conciseScope = scan.components.length && !tokens;
+const scopeIntro = outside ? 2 : 1;
+byId('scopeLine').textContent = conciseScope
+  ? [
+      ...summary.slice(0, scopeIntro),
+      'One JSX site can serve many callers. A higher score or a missing finding cannot prove a migration.',
+    ]
+      .filter(Boolean)
+      .join(' ')
+  : summary.join(' ');
 const risks =
   [coverage, tokens?.stylesheets].some((c) => c?.failures.length) ||
   (scan.components.length && (!totals.dsInstances || !totals.rawEquivalents)) ||
@@ -142,6 +151,8 @@ const risks =
   scope.otherExports[0]?.count >= Math.max(10, totals.dsInstances / 2);
 byId('scope').open = Boolean(risks);
 const listNotes = byId('notes');
+if (conciseScope)
+  for (const message of summary.slice(scopeIntro)) listNotes.append(element('div', message));
 for (const message of notes)
   if (message !== oneSidedMessage) listNotes.append(element('div', message));
 if (scan.components.length) {
@@ -461,6 +472,8 @@ function changeQueue() {
   if (indices === sample) returnPosition = position;
   const leavingExtra = indices === queues['extra-native'] || indices === queues['extra-overrides'];
   indices = queues[picker.value];
+  for (const button of byId('opportunityOptions').children)
+    button.setAttribute('aria-pressed', String(button.dataset.choice === picker.value));
   pages.replaceChildren();
   pages.hidden = indices.length <= pageSize;
   for (let n = 0; n < indices.length; n += pageSize) {
@@ -531,6 +544,58 @@ for (const radio of document.querySelectorAll('fieldset input')) {
   };
 }
 changeQueue();
+
+// Use the existing report queues. No new findings, scoring or sample selection.
+const choices = [
+  {
+    id: 'native',
+    count: totals.rawEquivalents,
+    label: 'Native alternatives',
+    action: 'Check which controls could move to the library.',
+  },
+  {
+    id: 'overrides',
+    count: totals.meaningfulOverrides,
+    label: 'Meaningful overrides',
+    action: 'Find custom styles worth reviewing.',
+  },
+  {
+    id: 'style-0',
+    count: scope.repeated.length,
+    label: 'Repeated style groups',
+    action: 'Open the largest repeated group.',
+  },
+];
+const opportunities = byId('opportunities');
+if (scan.components.length) {
+  opportunities.hidden = false;
+  for (const choice of choices) {
+    const button = element('button');
+    button.type = 'button';
+    button.className = 'opportunity';
+    button.dataset.choice = choice.id;
+    button.id = choice.id;
+    button.setAttribute('aria-pressed', 'false');
+    button.disabled = !queues[choice.id]?.length;
+    const title = element('span', choice.label);
+    title.className = 'opportunity-label';
+    const action = element('span', choice.action);
+    action.className = 'opportunity-action';
+    button.append(element('strong', String(choice.count)), title, action);
+    button.addEventListener('click', () => {
+      picker.value = choice.id;
+      changeQueue();
+      picker.focus();
+      picker.scrollIntoView({ block: 'center' });
+    });
+    byId('opportunityOptions').append(button);
+    if (location.hash === '#' + choice.id && !button.disabled) {
+      picker.value = choice.id;
+      changeQueue();
+      requestAnimationFrame(() => picker.scrollIntoView({ block: 'center' }));
+    }
+  }
+}
 
 byId('privateNote').oninput = (event) => {
   const i = indices[position];

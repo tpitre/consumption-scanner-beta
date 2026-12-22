@@ -3,3 +3,7 @@ dist
 coverage
 schema
 package-lock.json
+
+# Exact source and line locations from the fictional website example.
+fixtures/team-demo/
+review/PlusJakartaSans-OFL.txt

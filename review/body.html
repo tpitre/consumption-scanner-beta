@@ -1,15 +1,21 @@
 <header>
   <div class="wrap bar">
     <div class="brand">
-      <svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true">
-        <rect width="29" height="29" rx="7" fill="#075e50" />
-        <path d="M7 8v13m5-13v13m5-13v8m5-8v5" stroke="#b9f2d9" stroke-width="2.5" />
-        <circle cx="21" cy="20" r="2.5" fill="white" />
+      <svg aria-hidden="true" viewBox="0 0 148 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="slab" d="M0 72Q0 62 6 48L19 15Q25 0 36 0H51L19 80Q11 100 0 100H-10Z" />
+        </defs>
+        <g fill="#100e10" transform="translate(10 0)">
+          <use href="#slab" />
+          <use href="#slab" x="28" />
+          <use href="#slab" x="56" />
+          <use href="#slab" x="84" />
+        </g>
       </svg>
-      Consumption scanner
+      Consumption Scanner
     </div>
     <span class="local">Local review</span>
-    <button id="export" class="primary">Export feedback <span aria-hidden="true">↓</span></button>
+    <button id="export" class="primary">Export feedback</button>
   </div>
 </header>
 <main class="wrap">
@@ -43,6 +49,11 @@
       <summary><span id="scopeLine"></span> <strong>Check scope</strong></summary>
       <div id="notes"></div>
     </details>
+  </section>
+  <section id="opportunities" aria-labelledby="opportunity-title" hidden>
+    <h2 id="opportunity-title">Where to start</h2>
+    <p>Open a group and check the source. Decide with the product team which changes make sense.</p>
+    <div id="opportunityOptions" role="group" aria-label="Finding groups"></div>
   </section>
   <section aria-labelledby="findings">
     <div class="headline">
@@ -93,8 +104,8 @@
         <div class="row">
           <strong id="number" tabindex="-1"></strong>
           <div class="nav">
-            <button id="prev" aria-label="Previous finding">←</button>
-            <button id="next" aria-label="Next finding">→</button>
+            <button id="prev" aria-label="Previous finding">Previous</button>
+            <button id="next" aria-label="Next finding">Next</button>
           </div>
         </div>
         <div id="detail">

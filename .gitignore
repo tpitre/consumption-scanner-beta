@@ -38,3 +38,6 @@ gutenberg-review-rc*.zip
 scanner-pilot-rc*.zip
 Gutenberg review/
 Scanner pilot/
+
+# Fresh local demo bundles.
+/consumption-scanner-demo-*/

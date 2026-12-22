@@ -41,8 +41,16 @@ export function renderReview(report: Report, scope: Scope, seed = 'dsconsume-01'
     .digest('hex');
   const script = [asset('review.js'), asset('worksheet.js')].join('\n').replaceAll('\r\n', '\n');
   const hash = createHash('sha256').update(script).digest('base64');
+  const font = readFileSync(new URL('../../review/PlusJakartaSans.ttf', import.meta.url));
+  const fontStyle =
+    '/*\n' +
+    asset('PlusJakartaSans-OFL.txt') +
+    '\n*/\n' +
+    '@font-face { font-family: Jakarta; src: url(data:font/ttf;base64,' +
+    font.toString('base64') +
+    ') format("truetype"); font-weight: 200 800; font-display: swap; }\n';
   const policy =
-    "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-" +
+    "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-" +
     hash +
     "'";
   return [
@@ -50,9 +58,9 @@ export function renderReview(report: Report, scope: Scope, seed = 'dsconsume-01'
     '<html lang="en"><head><meta charset="utf-8">',
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<title>Consumption scanner · Local review</title>',
+    '<title>Consumption Scanner · Local review</title>',
     '<meta name="dsconsume-report-key" content="' + key + '">',
-    '<style>' + asset('review.css') + '</style></head><body>',
+    '<style>' + fontStyle + asset('review.css') + '</style></head><body>',
     asset('body.html'),
     '<script type="application/json" id="scan">' + json + '</script>',
     '<script>' + script + '</script></body></html>',

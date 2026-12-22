@@ -1,10 +1,9 @@
 {
   "name": "consumption-scanner",
-  "version": "0.3.0-rc.108",
+  "version": "0.3.0-rc.109",
   "description": "Measure design system adoption and styling overrides in React source.",
   "repository": "github:tpitre/consumption-scanner-beta",
   "license": "MIT",
-  "private": true,
   "type": "module",
   "engines": {
     "node": ">=20.19"
@@ -46,5 +45,8 @@
     "@types/node": "^20.19.43",
     "prettier": "^3.10.3",
     "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "tag": "beta"
   }
 }

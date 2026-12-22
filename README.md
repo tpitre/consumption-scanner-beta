@@ -4,13 +4,37 @@ Measure design system adoption in your React product. Consumption Scanner finds 
 
 [See the interactive example and trailer](https://consumption-scanner-demo.southleft-llc.workers.dev/) · [Try the scanner](#try-the-bundled-example) · [Give feedback](#give-feedback)
 
-**Guided beta · 0.3.0-rc.108 · MIT**
+**Guided beta · 0.3.0-rc.109 · MIT**
 
-The scanner reads JSX and TSX locally. It requires a component mapping and supports an optional token catalog. The adoption count covers matching written JSX sites, and a shared component can appear on many screens. Check the actual product behavior before treating a finding as a migration or a library gap. Independent accuracy and organizational value checks remain open. There is no npm release.
+The scanner reads JSX and TSX locally. It requires a component mapping and supports an optional token catalog. The adoption count covers matching written JSX sites, and a shared component can appear on many screens. Check the actual product behavior before treating a finding as a migration or a library gap. Independent accuracy and organizational value checks remain open.
 
 ## Try the bundled example
 
-You need Git, Node.js 20.19 or newer, npm and a POSIX shell. The candidate has been tested on macOS with Node 20 and 22; native Windows setup is unverified. Clone the scanner into a folder outside your product repository. The dependency installation can contact the npm registry.
+You need Node.js 20.19 or newer and npm. The demo creates a new `consumption-scanner-demo-*` folder wherever you run it. Open the `review.html` path printed in your terminal. Each run creates its own folder.
+
+### One command from npm
+
+Run this in a folder where you can create files. The command requires the npm `beta` tag to be available.
+
+```sh
+npx consumption-scanner@beta demo
+```
+
+The command pinned to this version is `npx consumption-scanner@0.3.0-rc.109 demo`. A tag can change, so pin a version when comparing reports. npm may contact the registry to obtain the package and dependencies. The scanner itself runs locally. The source checkout uses a lockfile for dependency replay. Registry installs pin the scanner and its direct dependencies, but npm can resolve different transitive versions.
+
+For a local rehearsal, use a separately verified prebuilt `.tgz` in place of the registry package.
+
+```sh
+npm exec --package="/absolute/path/to/consumption-scanner-0.3.0-rc.109.tgz" -- dsconsume demo
+```
+
+The fictional operations product has **24 of 32 mapped JSX sites (75%)** using the library. In the report, open **Native alternatives** to see eight replacement candidates, **Meaningful overrides** to review four custom-styled sites, and **Repeated style groups** to inspect the three Buttons with the same width override. The source is copied into `source/` beside the report. Check the native button's type, handlers and disabled behavior, or ask the library team whether the repeated width reflects a missing option. The example is source-only and has no runnable product or real organization data. It also includes `manifest.json` and `report.json`.
+
+To work with your own product, start with [Scan a product](#scan-a-product). For a supervised pilot, follow [PILOT.md](PILOT.md).
+
+### From source
+
+The Git checkout and existing archive examples below use the smaller shop fixture. You need Git, Node.js 20.19 or newer, npm and a POSIX shell. The candidate has been tested on macOS with Node 20 and 22; native Windows setup is unverified. Clone the scanner into a folder outside your product repository. The dependency installation can contact the npm registry.
 
 ### From a scanner checkout
 
@@ -22,7 +46,7 @@ CDPATH= cd -P ./consumption-scanner-beta &&
 npm ci
 ```
 
-`npm ci` installs the locked dependencies and builds the CLI. For an existing checkout with its dependencies installed, use `npm run build` after source changes.
+`npm ci` installs the locked dependencies and builds the CLI. For an existing checkout with its dependencies installed, use `npm run build` after source changes. Run `node dist/cli.js demo` to try the same operations-product example locally.
 
 **2. Scan the sample shop**
 
@@ -52,7 +76,7 @@ node dist/cli.js inspect fixtures/shop -m fixtures/acme.json
 To make a local archive from a built checkout, run `npm pack --ignore-scripts` at its root. To try that file or an approved copy, set `archive` to its absolute path and start in a fresh, trusted folder outside the product. Before installation, compare the archive SHA-256 with a separately trusted copy. Stop on a mismatch. Check the installed scanner files against that archive before running anything. A version number alone cannot verify the files. Skip setup if you already have a verified installation.
 
 ```sh
-archive='/absolute/path/to/consumption-scanner-0.3.0-rc.108.tgz'
+archive='/absolute/path/to/consumption-scanner-0.3.0-rc.109.tgz'
 (umask 077 && mkdir scanner-trial) &&
 CDPATH= cd -P ./scanner-trial &&
 printf '%s\n' '{"name":"scanner-trial","private":true}' > package.json &&
@@ -107,7 +131,7 @@ This mapping deliberately measures Button only. To measure more components, chec
 3. Use your own **separate** product manifest, or start from the [15-component MUI example](manifests/mui.json). Before adding a second library, set `package` on each starter component meant for just one library. Otherwise a same-name export in either library counts. Confirm exports, subpaths and native replacements with the owner. Repeat the mapped inspection, checking unused components and unlisted imports. **Same export names in other modules** lists uncounted direct named imports and namespace members. A matching name can indicate a second library, a local alias or an unrelated component. Check the example and import before changing policy. Increase `--limit` to see omitted groups. Freeze the manifest for comparisons.
 
    **Check each import path.** A component can earn credit through `import Save from "@team/ui/Button"` even if its named export at `@team/ui` is misspelled in the manifest. Check both routes against the library before following a suggestion. A default import can compile even if it points to the wrong component. Follow it to its definition and test the control. Use `subpaths` for default imports and `namedSubpaths` for named ones. Set `"includePackageRoot": false` if only subpaths should count.
-4. Use the reviewed `product.json` in your scanner checkout or a private runner folder. The commands below assume the scanner checkout and a sibling product directory. Replace the product path and mapping path with your approved locations. For a local archive installation, substitute `./node_modules/.bin/dsconsume` for `node dist/cli.js`. Stop on any error.
+4. Use the reviewed `product.json` in your scanner checkout or a private runner folder. The commands below assume the scanner checkout and a sibling product directory. Replace the product path and mapping path with your approved locations. For a local archive installation, substitute `./node_modules/.bin/dsconsume` for `node dist/cli.js`. With the npm beta, you can use `npm exec --package=consumption-scanner@beta -- dsconsume` in place of either prefix. Pin the exact scanner version for repeat measurements. Stop on any error.
 
 ```sh
 node dist/cli.js inspect "../my-product" -m product.json --limit 100
@@ -125,6 +149,7 @@ Use a fresh directory such as `after/` for the next revision. Keep the scanner v
 
 | Argument | Behavior |
 | --- | --- |
+| `demo` | Creates a fresh directory with a fictional product, its mapping and an offline report. No product input or flags required. |
 | `scan [directory]` | Defaults to the current directory. Use the repo root to include workspace aliases and re-exports. |
 | `-m, --manifest <file>` | Required JSON manifest. |
 | `--include-default-dir <path>` | Optional exact production directory normally skipped by its name. Scan-root relative, repeatable on `inspect` and `scan`. Replaces `includeDefaultDirectories` in a manifest. |

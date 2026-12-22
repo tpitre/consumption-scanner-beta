@@ -2,6 +2,7 @@
 import { lstatSync } from 'node:fs';
 import { basename, dirname, join, parse, resolve, sep } from 'node:path';
 import { parseArgs, stripVTControlCharacters } from 'node:util';
+import { runDemo } from './demo.js';
 import { inspect, renderInventory } from './inspect.js';
 import { readManifest } from './core/manifest.js';
 import { renderReview } from './reporters/review.js';
@@ -10,6 +11,10 @@ import { renderTerminal } from './reporters/terminal.js';
 import { scannerVersion, scanWithScope } from './scan.js';
 
 const usage = [
+  'dsconsume demo',
+  '',
+  'Create a new folder with a fictional product, its mapping and a local report.',
+  '',
   'dsconsume inspect [directory] (--package <name> | --manifest <path>) [options]',
   'dsconsume scan [directory] --manifest <path> [options]',
   '',
@@ -91,6 +96,12 @@ function main() {
     seen.add(token.name);
   }
   const [command, root = '.'] = positionals;
+  if (command === 'demo') {
+    if (positionals.length !== 1 || seen.size)
+      throw new Error('Run dsconsume demo without paths or options.');
+    runDemo();
+    return;
+  }
   if (
     values.withheld &&
     (command !== 'inspect' || !values.manifest || values.package !== undefined || seen.has('limit'))
