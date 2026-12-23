@@ -6,28 +6,13 @@ Measure design system adoption in your React product. Consumption Scanner finds 
 
 **Guided beta · 0.3.0-rc.110 · MIT**
 
-The guided beta is available from GitHub today. npm registry publication is pending. The commit-pinned GitHub installation below has been tested, including the demo and optional pre-commit check.
-
 The scanner reads JSX and TSX locally. It requires a component mapping and supports an optional token catalog. The adoption count covers matching written JSX sites, and a shared component can appear on many screens. Check the actual product behavior before treating a finding as a migration or a library gap. Independent accuracy and organizational value checks remain open.
 
 ## Try the bundled example
 
 You need Node.js 20.19 or newer and npm. The demo creates a new `consumption-scanner-demo-*` folder wherever you run it. Open the `review.html` path printed in your terminal. Each run creates its own folder.
 
-### Try the current GitHub beta
-
-You need Git, Node.js 20.19 or newer and npm. Run this from a private scratch location outside a product checkout or npm project. Use a different folder name if the trial already exists.
-
-```sh
-mkdir consumption-scanner-trial &&
-cd consumption-scanner-trial &&
-npm install --save-exact "git+https://github.com/tpitre/consumption-scanner-beta.git#ddecbcbe9116c273ec38a26a09dd42b3c14d9118" &&
-npm exec -- dsconsume demo
-```
-
-npm installs and builds the reviewed public source. Stay in the trial folder to use `npm exec -- dsconsume` for the other scanner commands. Open the printed `review.html` path in your browser.
-
-### One command after npm registry publication
+### One command from npm
 
 Run this in a private scratch folder outside your product checkout. The command requires the npm `beta` tag to be available.
 
@@ -121,12 +106,6 @@ For a team adopting the npm beta, install a specific version as a development de
 
 ```sh
 npm install --save-dev --save-exact consumption-scanner@0.3.0-rc.110
-```
-
-While the npm registry release is pending, use this tested source installation at your product repository root instead.
-
-```sh
-npm install --save-dev --save-exact "git+https://github.com/tpitre/consumption-scanner-beta.git#ddecbcbe9116c273ec38a26a09dd42b3c14d9118"
 ```
 
 For a local rehearsal, substitute the path to the verified prebuilt archive. Keep the installed dependency and lockfile consistent across developers and CI. The checker needs Node.js 20.19 or newer. The optional staged workflow also needs Git.
