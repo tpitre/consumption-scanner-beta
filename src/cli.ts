@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-import { lstatSync } from 'node:fs';
-import { basename, dirname, join, parse, resolve, sep } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { parseArgs, stripVTControlCharacters } from 'node:util';
+import { runCompatibility } from './compatibility-command.js';
+import { checkPath } from './core/paths.js';
 import { runDemo } from './demo.js';
 import { inspect, renderInventory } from './inspect.js';
 import { readManifest } from './core/manifest.js';
@@ -17,6 +18,8 @@ const usage = [
   '',
   'dsconsume inspect [directory] (--package <name> | --manifest <path>) [options]',
   'dsconsume scan [directory] --manifest <path> [options]',
+  'dsconsume baseline [directory] --manifest <path> --out <new.json> [--staged]',
+  'dsconsume check [directory] --manifest <path> --baseline <path> [--staged] [--json]',
   '',
   'Scan React source under directory (default .). Option paths are relative to the working directory, except the explicit directory scope option.',
   '      --package <name>    Inspect direct package and native JSX usage without scoring or writing files',
@@ -30,6 +33,9 @@ const usage = [
   '      --seed <text>       Set the review sample seed (default dsconsume-01)',
   '      --depth <n>         Group directories by the first n segments (default 2)',
   '      --limit <n>         Number of findings to print (default 20, 0 for summary only)',
+  '      --baseline <file>  Compare with a private baseline (check only)',
+  '      --staged          Read the Git index at the repository root (baseline/check only)',
+  '      --json            Emit the complete comparison as JSON (check only)',
   '      --version          Show the scanner version (use alone)',
   '  -h, --help              Show help',
 ].join('\n');
@@ -39,26 +45,6 @@ function int(value: string, name: string, min: number) {
     throw new Error('--' + name + ' must be an integer of at least ' + min);
   }
   return +value;
-}
-
-// resolve() erases link/.. before the filesystem can follow the link. Check
-// each directory we back out of while the original spelling is still intact.
-function checkPath(value: string, kind: 'directory' | 'file', base = process.cwd()) {
-  const { root } = parse(value);
-  const parts = value.slice(root.length).split(sep === '\\' ? /[\\/]/ : '/');
-  if (!value || (kind === 'file' && ['', '.', '..'].includes(parts.at(-1)!)))
-    throw new Error('Supply a nonempty ' + kind + ' path with the intended name.');
-  if (!parts.includes('..')) return;
-  let current = resolve(base, root);
-  for (const part of parts) {
-    if (part === '..') {
-      if (!lstatSync(current, { throwIfNoEntry: false })?.isDirectory())
-        throw new Error(
-          'Cannot use .. to leave a link, missing directory or file. Use a direct path instead.',
-        );
-      current = dirname(current);
-    } else if (part && part !== '.') current = join(current, part);
-  }
 }
 
 function main() {
@@ -71,6 +57,9 @@ function main() {
     allowPositionals: true,
     options: {
       package: { type: 'string' },
+      baseline: { type: 'string' },
+      staged: { type: 'boolean' },
+      json: { type: 'boolean' },
       withheld: { type: 'boolean' },
       manifest: { type: 'string', short: 'm' },
       'include-default-dir': { type: 'string', multiple: true },
@@ -102,6 +91,42 @@ function main() {
     runDemo();
     return;
   }
+  if (command === 'baseline' || command === 'check') {
+    if (
+      positionals.length > 2 ||
+      !values.manifest ||
+      [values.package, values.withheld, values.review, values.sites, values.seed].some(
+        (value) => value !== undefined,
+      ) ||
+      (command === 'baseline'
+        ? !values.out ||
+          values.baseline !== undefined ||
+          values.json !== undefined ||
+          seen.has('limit')
+        : !values.baseline || values.out !== undefined)
+    )
+      throw new Error(
+        command === 'baseline'
+          ? 'baseline requires --manifest and a new --out JSON path. See --help.'
+          : 'check requires --manifest and --baseline. See --help.',
+      );
+    runCompatibility(command, root, {
+      manifest: values.manifest,
+      baseline: values.baseline,
+      out: values.out,
+      tokens: values.tokens,
+      included: values['include-default-dir'],
+      depth: int(values.depth ?? '2', 'depth', 1),
+      limit: int(values.limit, 'limit', 0),
+      staged: values.staged,
+      json: values.json,
+    });
+    return;
+  }
+  if (values.baseline !== undefined || values.staged !== undefined || values.json !== undefined)
+    throw new Error(
+      '--baseline, --staged and --json are compatibility workflow options. See --help.',
+    );
   if (
     values.withheld &&
     (command !== 'inspect' || !values.manifest || values.package !== undefined || seen.has('limit'))

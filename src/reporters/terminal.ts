@@ -1,7 +1,7 @@
 import type { Scope } from '../core/scope.js';
 import type { Finding, Rate, Report, Summary, TokenFinding } from '../core/report.js';
 
-function percent(rate: Rate, kind?: 'parse'): string {
+export function percent(rate: Rate, kind?: 'parse'): string {
   if (rate.value === null) return 'Not computed (' + rate.reason + ')';
   if (rate.value === 0 || rate.value === 1) return rate.value * 100 + '%';
   const percentage = (rate.value * 100).toFixed(2);

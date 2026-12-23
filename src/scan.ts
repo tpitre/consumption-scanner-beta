@@ -272,7 +272,8 @@ export function scanWithScope(
 ) {
   const scope = createScope();
   const root = resolve(directory);
-  const { sources, program, coverage, sheets, includedDirectories } = parseSources(root, manifest);
+  const { sources, program, coverage, sheets, includedDirectories, files, ignoreSha256 } =
+    parseSources(root, manifest);
   const checker = valueChecker(program);
   const effectiveManifest = includedDirectories.length
     ? manifestSchema.parse({ ...manifest, includeDefaultDirectories: includedDirectories })
@@ -562,7 +563,10 @@ export function scanWithScope(
     scope.messages[0] += ' ' + workspaceSourceMessages[0];
     scope.messages.push(...workspaceSourceMessages.slice(1));
   }
-  if (!manifest.tokens) return { report: base, scope, inventory };
+  const discovery = collectSites
+    ? { sourceFiles: files, discoveredStylesheets: sheets, ignoreSha256 }
+    : undefined;
+  if (!manifest.tokens) return { report: base, scope, inventory, discovery };
   const tokens = scanTokens(
     root,
     manifest,
@@ -597,7 +601,7 @@ export function scanWithScope(
           : ' unverified token references are') +
         ' outside the token score.',
     );
-  return { report, scope, inventory };
+  return { report, scope, inventory, discovery };
 }
 
 export function scan(...args: Parameters<typeof scanWithScope>): Report {

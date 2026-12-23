@@ -1,10 +1,10 @@
 # Consumption Scanner
 
-Measure design system adoption in your React product. Consumption Scanner finds where your code uses the shared component library, where matching native HTML controls remain, and where component styles are overridden. Each finding points to the source so the product and design system teams can decide what to investigate.
+Measure design system adoption in your React product. Consumption Scanner finds where your code uses the shared component library, where matching native HTML controls remain, and where component styles are overridden. Each finding points to the source so the product and design system teams can decide what to investigate. Save an approved baseline to see newly observed findings after a change. Teams can run that check before a commit or on a schedule.
 
-[See the interactive example and trailer](https://consumption-scanner-demo.southleft-llc.workers.dev/) · [Try the scanner](#try-the-bundled-example) · [Give feedback](#give-feedback)
+[See the interactive example and trailer](https://consumption-scanner-demo.southleft-llc.workers.dev/) · [Try the scanner](#try-the-bundled-example) · [Check changes over time](#check-changes-over-time) · [Give feedback](#give-feedback)
 
-**Guided beta · 0.3.0-rc.109 · MIT**
+**Guided beta · 0.3.0-rc.110 · MIT**
 
 The scanner reads JSX and TSX locally. It requires a component mapping and supports an optional token catalog. The adoption count covers matching written JSX sites, and a shared component can appear on many screens. Check the actual product behavior before treating a finding as a migration or a library gap. Independent accuracy and organizational value checks remain open.
 
@@ -14,18 +14,18 @@ You need Node.js 20.19 or newer and npm. The demo creates a new `consumption-sca
 
 ### One command from npm
 
-Run this in a folder where you can create files. The command requires the npm `beta` tag to be available.
+Run this in a private scratch folder outside your product checkout. The command requires the npm `beta` tag to be available.
 
 ```sh
 npx consumption-scanner@beta demo
 ```
 
-The command pinned to this version is `npx consumption-scanner@0.3.0-rc.109 demo`. A tag can change, so pin a version when comparing reports. npm may contact the registry to obtain the package and dependencies. The scanner itself runs locally. The source checkout uses a lockfile for dependency replay. Registry installs pin the scanner and its direct dependencies, but npm can resolve different transitive versions.
+The command pinned to this version is `npx consumption-scanner@0.3.0-rc.110 demo`. A tag can change, so pin a version when comparing reports. npm may contact the registry to obtain the package and dependencies. The scanner itself runs locally. The source checkout uses a lockfile for dependency replay. Registry installs pin the scanner and its direct dependencies, but npm can resolve different transitive versions.
 
 For a local rehearsal, use a separately verified prebuilt `.tgz` in place of the registry package.
 
 ```sh
-npm exec --package="/absolute/path/to/consumption-scanner-0.3.0-rc.109.tgz" -- dsconsume demo
+npm exec --package="/absolute/path/to/consumption-scanner-0.3.0-rc.110.tgz" -- dsconsume demo
 ```
 
 The fictional operations product has **24 of 32 mapped JSX sites (75%)** using the library. In the report, open **Native alternatives** to see eight replacement candidates, **Meaningful overrides** to review four custom-styled sites, and **Repeated style groups** to inspect the three Buttons with the same width override. The source is copied into `source/` beside the report. Check the native button's type, handlers and disabled behavior, or ask the library team whether the repeated width reflects a missing option. The example is source-only and has no runnable product or real organization data. It also includes `manifest.json` and `report.json`.
@@ -76,7 +76,7 @@ node dist/cli.js inspect fixtures/shop -m fixtures/acme.json
 To make a local archive from a built checkout, run `npm pack --ignore-scripts` at its root. To try that file or an approved copy, set `archive` to its absolute path and start in a fresh, trusted folder outside the product. Before installation, compare the archive SHA-256 with a separately trusted copy. Stop on a mismatch. Check the installed scanner files against that archive before running anything. A version number alone cannot verify the files. Skip setup if you already have a verified installation.
 
 ```sh
-archive='/absolute/path/to/consumption-scanner-0.3.0-rc.109.tgz'
+archive='/absolute/path/to/consumption-scanner-0.3.0-rc.110.tgz'
 (umask 077 && mkdir scanner-trial) &&
 CDPATH= cd -P ./scanner-trial &&
 printf '%s\n' '{"name":"scanner-trial","private":true}' > package.json &&
@@ -95,6 +95,72 @@ mkdir -m 700 practice &&
 "$tool" inspect "$shop" -m "$kit/fixtures/acme.json" &&
 "$tool" scan "$shop" -m "$kit/fixtures/acme.json" -o practice/example.json --review practice/example.html
 ```
+
+## Check changes over time
+
+Once you've reviewed your first scan, keep an approved baseline. A later check reports new native alternatives, meaningful overrides, class-only and optional token findings, changes in counted JSX locations, and differences in scope. Existing findings stay in the baseline until your team chooses to review and replace it.
+
+### Install once in the product repository
+
+For a team adopting the npm beta, install a specific version as a development dependency. This command requires the beta package to be published.
+
+```sh
+npm install --save-dev --save-exact consumption-scanner@0.3.0-rc.110
+```
+
+For a local rehearsal, substitute the path to the verified prebuilt archive. Keep the installed dependency and lockfile consistent across developers and CI. The checker needs Node.js 20.19 or newer. The optional staged workflow also needs Git.
+
+### Capture the approved baseline
+
+At the product repository root, save your reviewed component mapping as `design-system.json`. The staged workflow reads this mapping from the Git index, so commit it along with any `.dsconsumeignore` and token catalog the team uses. Use the same scope and settings for the approved snapshot and future checks. For a working-tree scan you can still keep mappings outside the repository.
+
+From an approved clean revision, create a new private baseline outside the repository. Choose a trusted parent directory and a new filename. Keep the baseline with the approved revision and the exact scanner version.
+
+```sh
+export DSCONSUME_BASELINE='/absolute/private/path/baseline.json'
+npm exec -- dsconsume baseline . -m design-system.json \
+  --out "$DSCONSUME_BASELINE" --staged
+```
+
+The baseline contains the full usage report, source snippets, relative file paths, and counted locations. Keep it out of version control, public CI logs or shared feedback. The command refuses an existing destination and requires complete parse coverage. Baseline files are versioned and checked for internal consistency. Their contents and hashes do not authenticate who captured them.
+
+### Check the next update
+
+Add a script to your existing `package.json` scripts object. Keep other scripts intact.
+
+```json
+{
+  "ds:check": "dsconsume check . -m design-system.json"
+}
+```
+
+For a manually triggered check, clean CI checkout or a scheduled job, run the script against the current source. To inspect just the Git index that a commit will use, pass `--staged` instead. The check uses the same scanner version, mapping, token catalog, grouping depth and exclusion policy as the baseline.
+
+```sh
+npm run ds:check -- --baseline "$DSCONSUME_BASELINE"
+npm run ds:check -- --baseline "$DSCONSUME_BASELINE" --staged
+```
+
+Look at the newly observed findings and their source locations. For example, if a developer replaces a shared Button with a native `<button>`, the next report can show the native alternative even when other changes leave the overall adoption rate flat. Review the behavior and ask whether the product should change or the library needs a new option. A check does not edit source, change the baseline, or install a hook.
+
+**Optional pre-commit hook.** Your organization decides whether and where to run this. Add the following POSIX shell block to your existing hook or hook manager, preferably after its other checks. Configure `DSCONSUME_BASELINE` locally or through your team's private environment. This block reports even an unavailable scanner check without making the commit fail, and leaves existing hook policies in your control.
+
+```sh
+if [ -n "${DSCONSUME_BASELINE:-}" ]; then
+  npm run ds:check -- --baseline "$DSCONSUME_BASELINE" --staged ||
+    printf '%s\n' 'Consumption Scanner check unavailable; continuing.' >&2
+else
+  printf '%s\n' 'Consumption Scanner baseline not configured; continuing.' >&2
+fi
+```
+
+`--staged` reads the full indexed tree of the Git repository, including staged configuration and the alternate index used for partial commits. It creates and removes a private temporary copy using Git blob data. It does not run checkout filters or change the worktree, actual index, Git objects or hook configuration. Untracked and unstaged source is excluded. Use the repository root with a tracked mapping and, if applicable, a tracked catalog. Tracked symlinks, submodules, split or unmerged indexes and unsupported or oversized snapshot inputs refuse the check. The full tree copy and scan can take time on large repositories. CI against a clean revision is also a good place for the check. Native Windows integration is unverified.
+
+For automation that needs every comparison row, add `--json`. With an npm script, use `npm run --silent ds:check -- --baseline "$DSCONSUME_BASELINE" --json`. Protect the output like other scanner reports. `--limit 0` hides the terminal list of new observations. A valid check returns exit 0 for findings, incompatible inputs and incomplete coverage, and labels the result as `compared`, `incompatible` or `incomplete`. Input and execution failures return nonzero. CI must inspect the result status before interpreting comparisons. There is no threshold or blocking policy in this beta.
+
+**How comparison works.** A component finding is matched by its file, reported tag and component, type, severity, override props and recorded snippet. Token findings are matched by their file, evidence and classification. Exact coordinates match first. Remaining identical evidence can match at different coordinates, preserving duplicate occurrences. A renamed file, edited snippet or changed classification may create an added and a no-longer-matched observation. Similar-looking controls can still swap behavior without changing this evidence. The counted-site comparison independently checks file, line, column, component and native/library classification, which can change through formatting alone. A score change, a removed finding or equal source counts never prove a migration or compliance. Inspect the actual source, including caller paths and excluded uses. The JSON also reports eligible source file changes, discovered stylesheet changes and unlisted direct package counts. These diagnostics are static source measurements, so check imports, configuration and actual UI behavior separately.
+
+Keep the mapping, token catalog, `.dsconsumeignore` and scanner version fixed. Changed policy or incomplete coverage prevents a comparison. Capture a new baseline into a new file only when the team deliberately approves a new reference revision. Use the current scanner to recapture the earlier approved revision when upgrading the tool. The check cannot establish that the baseline is authentic or that the scan includes every shipped interface.
 
 ## Give feedback
 
@@ -150,11 +216,16 @@ Use a fresh directory such as `after/` for the next revision. Keep the scanner v
 | Argument | Behavior |
 | --- | --- |
 | `demo` | Creates a fresh directory with a fictional product, its mapping and an offline report. No product input or flags required. |
+| `baseline [directory]` | Captures a new private reference file. Requires `-m` and a new `-o` JSON file. |
+| `check [directory]` | Report-only comparison against `--baseline`. Writes no files. |
+| `--staged` | Optional full Git index snapshot, for `baseline` and `check` at the repository root. |
+| `--json` | Full comparison JSON on stdout, for `check`. |
+| `--baseline <file>` | Private saved reference, required with `check`. |
 | `scan [directory]` | Defaults to the current directory. Use the repo root to include workspace aliases and re-exports. |
 | `-m, --manifest <file>` | Required JSON manifest. |
-| `--include-default-dir <path>` | Optional exact production directory normally skipped by its name. Scan-root relative, repeatable on `inspect` and `scan`. Replaces `includeDefaultDirectories` in a manifest. |
+| `--include-default-dir <path>` | Optional exact production directory normally skipped by its name. Scan-root relative, repeatable on `inspect`, `scan`, `baseline` and `check`. Replaces `includeDefaultDirectories` in a manifest. |
 | `--tokens <file>` | Optional token catalog. Enables the token report and overrides `tokens.source`. |
-| `-o, --out <file>` | Defaults to `dsconsume-report.json`. Creates missing directories and replaces prior reports. |
+| `-o, --out <file>` | Scan JSON defaults to `dsconsume-report.json` and can replace prior scanner reports. A baseline requires an explicit new path. |
 | `--sites <file.json>` | Optional private list of every counted component site. Requires `scan`, a nonempty component mapping and a new file. |
 | `--withheld` | With `inspect -m`, print all withheld compound openings as private JSON instead of the grouped inventory. Omit `--limit`. |
 | `--review <file.html>` | Optional self-contained review. Inspect the score scope, filter findings and record accuracy and usefulness separately. |

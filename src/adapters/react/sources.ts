@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ignore from 'ignore';
@@ -100,8 +101,11 @@ function discover(root: string, manifest: Manifest) {
   const sheets: string[] = [];
   const rules = ignore({ ignorecase: false });
   const ignoreFile = join(root, '.dsconsumeignore');
-  if (lstatSync(ignoreFile, { throwIfNoEntry: false })?.isFile())
-    rules.add(readFileSync(ignoreFile, 'utf8'));
+  const ignoreBytes = lstatSync(ignoreFile, { throwIfNoEntry: false })?.isFile()
+    ? readFileSync(ignoreFile)
+    : undefined;
+  if (ignoreBytes) rules.add(ignoreBytes.toString('utf8'));
+  const ignoreSha256 = ignoreBytes ? createHash('sha256').update(ignoreBytes).digest('hex') : null;
   const included = explicitDirectories(root, manifest, rules);
   const visited = new Set<string>();
   const files: string[] = [];
@@ -134,12 +138,17 @@ function discover(root: string, manifest: Manifest) {
         'No exact eligible directory matched ' + path + '. Check its spelling and exclusions.',
       );
   }
-  return { files: files.sort(), sheets: sheets.sort(), includedDirectories: [...included] };
+  return {
+    files: files.sort(),
+    sheets: sheets.sort(),
+    includedDirectories: [...included],
+    ignoreSha256,
+  };
 }
 
 /** Parse only eligible source, and keep invalid files out of scoring and barrel resolution. */
 export function parseSources(root: string, manifest: Manifest) {
-  const { files, sheets, includedDirectories } = discover(root, manifest);
+  const { files, sheets, includedDirectories, ignoreSha256 } = discover(root, manifest);
   const sources = new Map<string, ts.SourceFile>();
   const failures: Coverage['failures'] = [];
   for (const file of files) {
@@ -176,5 +185,5 @@ export function parseSources(root: string, manifest: Manifest) {
     parseRate: rate(sources.size, files.length, 'No eligible source files'),
     failures,
   };
-  return { sources, program, coverage, sheets, includedDirectories };
+  return { sources, program, coverage, sheets, includedDirectories, files, ignoreSha256 };
 }

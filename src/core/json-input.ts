@@ -1,5 +1,8 @@
 /** Validate syntax first, then check keys that JSON.parse would silently replace. */
-export function parseJsonInput(text: string, kind: 'manifest' | 'JSON catalog'): unknown {
+export function parseJsonInput(
+  text: string,
+  kind: 'manifest' | 'JSON catalog' | 'baseline',
+): unknown {
   const value: unknown = JSON.parse(text);
   const objects: Set<string>[] = [];
   for (let i = 0; i < text.length; i++) {

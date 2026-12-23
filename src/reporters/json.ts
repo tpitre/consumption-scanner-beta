@@ -230,3 +230,17 @@ export function writeReport(
       );
   }
 }
+
+/** Write a new private baseline without replacing an existing name (including a link). */
+export function writeBaselineFile(path: string, content: string) {
+  const file = outputPath(path);
+  if (lstatSync(file, { throwIfNoEntry: false }))
+    throw new Error('Use a new baseline file. Existing files and links are refused.');
+  const temps = new Set<string>();
+  try {
+    const staged = stage(file, content, temps);
+    linkSync(staged, file);
+  } finally {
+    for (const temp of temps) unlinkSync(temp);
+  }
+}

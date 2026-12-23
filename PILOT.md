@@ -18,7 +18,7 @@ Compare the scanner archive’s SHA-256 with a separately trusted release record
 (umask 077 && mkdir scanner-trial) &&
 CDPATH= cd -P ./scanner-trial &&
 printf '%s\n' '{"name":"scanner-trial","private":true}' > package.json &&
-npm install --ignore-scripts --no-audit --no-fund "/path/to/consumption-scanner-0.3.0-rc.109.tgz"
+npm install --ignore-scripts --no-audit --no-fund "/path/to/consumption-scanner-0.3.0-rc.110.tgz"
 ```
 
 Stop if setup failed. If using the separate build checker, check the installed files now. After the build check, run the practice commands from `scanner-trial`. Record the version printed by the first command. A version label alone cannot verify a build.
@@ -204,7 +204,7 @@ physical=$(CDPATH='' cd -P "$app" && pwd -P) || fail 'Cannot open the product ro
 test "$physical" = "$app" && test -n "$seed" || fail 'Check the product root and seed.'
 tool=./node_modules/.bin/dsconsume
 version=$("$tool" --version)
-test "$version" = 0.3.0-rc.109 || fail 'Use the original scanner build.'
+test "$version" = 0.3.0-rc.110 || fail 'Use the original scanner build.'
 
 mkdir -m 700 recheck || fail 'Cannot create a fresh recheck directory. Preserve earlier files.'
 set --
